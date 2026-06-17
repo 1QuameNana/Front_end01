@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub Ghana</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="1QN_neon.png" alt="company logo " width="50" style="mix-blend-mode:screen;">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Cart: <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to MarketHub Ghana</h1>
+        <p>Buy, Sell and Discover Amazing Products Near You</p>
+        <button id="start-shopping">Start Shopping</button>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+
+        <h2>Featured Listings</h2>
+
+        <div class="product-tools">
+            <input id="product-search" type="search" placeholder="Search listings">
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="fashion">Fashion</button>
+                <button class="filter-btn" data-category="beauty">Beauty</button>
+                <button class="filter-btn" data-category="electronics">Electronics</button>
+            </div>
+        </div>
+
+        <p id="product-message" class="product-message">Choose a product to see details here.</p>
+
+        <div class="product-container">
+
+            <!-- Product 1 -->
+            <div class="card" data-name="Fashion Wear" data-category="fashion" data-price="Ask for price">
+                <img src="ool.jpeg" alt="Fashion Model">
+                <div class="card-content">
+                    <h3>Fashion Wear</h3>
+                    <p>Stylish ladies clothing for every occasion.</p>
+                    <button class="details-btn">View Details</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card" data-name="Beauty Services" data-category="beauty" data-price="Ask for price">
+                <img src="Project Files (Frontend)/Project Files/Images/product1.png" alt="Beauty Product">
+                <div class="card-content">
+                    <h3>Beauty Services</h3>
+                    <p>Professional beauty and makeup services.</p>
+                    <button class="details-btn">View Details</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card" data-name="apple watch" data-category="electronics" data-price="$600">
+                <img src="Project Files (Frontend)/Project Files/Images/product3.png" alt="Job Advertisement">
+                <div class="card-content">
+                    <h3>apple watch</h3>
+                    <p>original apple product with 22mm chiclet belt.</p>
+                    <span class="price">$600</span>
+                    <button class="details-btn">View Details</button>
+                </div>
+            </div>
+
+            <!-- Product 4-->
+            <div class="card" data-name="Original Macbook Pro" data-category="electronics" data-price="$450">
+                <img src="Project Files (Frontend)/Project Files/Images/product4.png" alt="apple laptop">
+                <div class="card-content">
+                    <h3>Original Macbook Pro.</h3>
+                    <p>core i7 1T ssd M2 32GB DDR5 RAM.</p>
+                    <span class="price">$450</span>
+                    <button class="details-btn">View Details</button>
+                </div>
+            </div>
+
+           <!--product 5--> 
+           <div class="card" data-name="human hair" data-category="fashion" data-price="GHS 1200">
+            <img src="x2.jpeg" alt="may be  a photo of an old woman">
+            <div class="card-content">
+                <h3>human hair</h3>
+                <p>20mm human hair, flexible and affordable</p>
+                <span class="price">&#8373;1200</span>
+                <button class="details-btn">View Details</button>
+            </div>
+           </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MarketHub Ghana. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // This is a small JavaScript lesson inside the page.
+        // 1. Select the HTML elements we want to control.
+        const startButton = document.querySelector("#start-shopping");
+        const productsSection = document.querySelector("#products");
+        const searchInput = document.querySelector("#product-search");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const productCards = document.querySelectorAll(".card");
+        const message = document.querySelector("#product-message");
+        const cartCount = document.querySelector("#cart-count");
+
+        let selectedCategory = "all";
+        let cartTotal = 0;
+
+        // 2. Make the hero button scroll to the product section.
+        startButton.addEventListener("click", function () {
+            productsSection.scrollIntoView({ behavior: "smooth" });
+        });
+
+        // 3. Reusable function: show only cards that match the search and category.
+        function filterProducts() {
+            const searchText = searchInput.value.toLowerCase();
+
+            productCards.forEach(function (card) {
+                const name = card.dataset.name.toLowerCase();
+                const category = card.dataset.category;
+                const matchesSearch = name.includes(searchText);
+                const matchesCategory = selectedCategory === "all" || category === selectedCategory;
+
+                card.classList.toggle("hidden-card", !matchesSearch || !matchesCategory);
+            });
+        }
+
+        // 4. Run the filter whenever the user types.
+        searchInput.addEventListener("input", filterProducts);
+
+        // 5. Run the filter whenever a category button is clicked.
+        filterButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                selectedCategory = button.dataset.category;
+
+                filterButtons.forEach(function (item) {
+                    item.classList.remove("active");
+                });
+
+                button.classList.add("active");
+                filterProducts();
+            });
+        });
+
+        // 6. Make each product button update the page and cart count.
+        productCards.forEach(function (card) {
+            const detailsButton = card.querySelector(".details-btn");
+
+            detailsButton.addEventListener("click", function () {
+                productCards.forEach(function (item) {
+                    item.classList.remove("selected");
+                });
+
+                card.classList.add("selected");
+                cartTotal = cartTotal + 1;
+                cartCount.textContent = cartTotal;
+
+                message.textContent = `${card.dataset.name} selected. Price: ${card.dataset.price}.`;
+            });
+        });
+    </script>
+
+</body>
+</html>

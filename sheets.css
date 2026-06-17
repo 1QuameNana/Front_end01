@@ -1,0 +1,134 @@
+
+body {
+    background-image: url("reference1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+.sub {
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    color: blue;
+}
+
+.sub:hover{
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    text-decoration: underline;
+    opacity:0.8;
+    color:rgb(104, 26, 26);
+    font-style: italic;
+}
+
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    background-color: lightgray;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    color:black;
+}
+
+.sub:hover .hidden {
+    display: block;
+}
+
+
+
+.link:hover {
+    opacity: 0.5;
+    text-shadow: 2cap;
+}
+
+.image {
+    width: 80px;
+    margin-top: 50px;
+    border-radius: 50%;
+    
+
+
+}
+
+.search-bar {
+    font-size: 10px;
+    margin-left: 13px;
+    display: block;
+}
+
+.link {
+    background-color: rgb(53, 6, 6);
+    color:white;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom:15px;
+    padding-top: 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    font-style: italic;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    border: none;
+    margin-left: 50px;
+
+}
+
+.preview{
+    width: 500px;
+}
+
+.info{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    vertical-align: top;
+    padding:10px;
+    float:left;
+
+}
+
+.profile{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-top: 10px;
+    float: left;
+}
+
+.header{
+    width: 300px;
+    font-size: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    margin: 0;
+    display:inline;
+    color:white;
+
+}
+.hero{
+    text-align:center ;
+    padding:80px 20px;
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.text{
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bolder;
+    color: gray;
+}
+
